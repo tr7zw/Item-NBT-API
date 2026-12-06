@@ -78,6 +78,8 @@ public enum ClassWrapper {
             "net.minecraft.core.component", "net.minecraft.core.component.DataComponentHolder"),
     NMS_PROVIDER(PackageWrapper.NMS, "HolderLookup$a", MinecraftVersion.MC1_20_R4, null,
             "net.minecraft.core", "net.minecraft.core.HolderLookup$Provider"),
+    NMS_GETTER_PROVIDER(PackageWrapper.NMS, "HolderLookup$a", MinecraftVersion.MC26_4, null,
+            "net.minecraft.core", "net.minecraft.core.HolderGetter$Provider"),
     NMS_SERVER(PackageWrapper.NMS, "MinecraftServer", MinecraftVersion.MC1_20_R4, null,
             "net.minecraft.server", "net.minecraft.server.MinecraftServer"),
     NMS_DATAFIXERS(PackageWrapper.NMS, "DataConverterRegistry", MinecraftVersion.MC1_20_R4, null,

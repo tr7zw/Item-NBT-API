@@ -315,7 +315,13 @@ public class NBTReflectionUtil {
         try {
             Object nbt = ClassWrapper.NMS_NBTTAGCOMPOUND.getClazz().newInstance();
             Object answer;
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC26_4)) {
+                Object output = ReflectionMethod.NMS_GET_TAG_VALUE_OUTPUT_264.run(null, problemReporter, registry_access);
+
+                ReflectionMethod.NMS_ENTITY_GET_NBT_1216.run(nmsEntity, output);
+
+                answer = ReflectionMethod.NMS_TAG_VALUE_OUTPUT_TO_TAG_COMPOUND.run(output);
+            } else if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
                 Object output = ReflectionMethod.NMS_GET_TAG_VALUE_OUTPUT.run(null, problemReporter, registry_access);
 
                 ReflectionMethod.NMS_ENTITY_GET_NBT_1216.run(nmsEntity, output);
@@ -341,7 +347,12 @@ public class NBTReflectionUtil {
      */
     public static Object setEntityNBTTag(Object nbtTag, Object nmsEntity) {
         try {
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
+
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC26_4)) {
+                Object valueInputTag = ReflectionMethod.NMS_GET_TAG_VALUE_INPUT_264.run(null, problemReporter, registry_access, nbtTag);
+
+                ReflectionMethod.NMS_ENTITY_SET_NBT_1216.run(nmsEntity, valueInputTag);
+            } else if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
                 Object valueInputTag = ReflectionMethod.NMS_GET_TAG_VALUE_INPUT.run(null, problemReporter, registry_access, nbtTag);
 
                 ReflectionMethod.NMS_ENTITY_SET_NBT_1216.run(nmsEntity, valueInputTag);
@@ -380,7 +391,13 @@ public class NBTReflectionUtil {
             }
 
             Object answer = null;
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC26_4)) {
+                Object output = ReflectionMethod.NMS_GET_TAG_VALUE_OUTPUT_264.run(null, problemReporter, registry_access);
+
+                ReflectionMethod.TILEENTITY_GET_NBT_1216.run(o, output);
+
+                answer = ReflectionMethod.NMS_TAG_VALUE_OUTPUT_TO_TAG_COMPOUND.run(output);
+            } else if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
                 Object output = ReflectionMethod.NMS_GET_TAG_VALUE_OUTPUT.run(null, problemReporter, registry_access);
 
                 ReflectionMethod.TILEENTITY_GET_NBT_1216.run(o, output);
@@ -421,7 +438,11 @@ public class NBTReflectionUtil {
                 Object pos = ObjectCreator.NMS_BLOCKPOSITION.getInstance(tile.getX(), tile.getY(), tile.getZ());
                 o = ReflectionMethod.NMS_WORLD_GET_TILEENTITY.run(nmsworld, pos);
             }
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC26_4)) {
+                Object valueInput = ReflectionMethod.NMS_GET_TAG_VALUE_INPUT_264.run(null, problemReporter, registry_access, comp);
+
+                ReflectionMethod.TILEENTITY_SET_NBT_1216.run(o, valueInput);
+            } else if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
                 Object valueInput = ReflectionMethod.NMS_GET_TAG_VALUE_INPUT.run(null, problemReporter, registry_access, comp);
 
                 ReflectionMethod.TILEENTITY_SET_NBT_1216.run(o, valueInput);
