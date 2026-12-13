@@ -76,7 +76,7 @@ public class NBTReflectionUtil {
             try {
                 Object nmsServer = ReflectionMethod.NMSSERVER_GETSERVER.run(Bukkit.getServer());
                 registry_access = ReflectionMethod.NMSSERVER_GETREGISTRYACCESS.run(nmsServer);
-                itemstack_codec = (Codec<Object>) ReflectionUtil.getMappedField(ClassWrapper.NMS_ITEMSTACK.getClazz(), "net.minecraft.world.item.ItemStack#CODEC").get(null);
+                itemstack_codec = (Codec<Object>) ReflectionUtil.getMappedField(ClassWrapper.NMS_ITEMSTACK.getClazz(), "net.minecraft.world.item.ItemStack#OPTIONAL_CODEC").get(null);
                 nbtOps = (DynamicOps<Object>) ReflectionUtil.getMappedField(ClassWrapper.NMS_NBTOPS.getClazz(), "net.minecraft.nbt.NbtOps#INSTANCE").get(null);
                 if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_21_R5)) {
                     nbtRegistryOps = (DynamicOps<Object>) ReflectionMethod.GET_SERIALIZATION_CONTEXT.run(registry_access, nbtOps);
@@ -280,7 +280,7 @@ public class NBTReflectionUtil {
                         ObjectCreator.NMS_NBTTAGCOMPOUND.getInstance());
                 container = new NBTContainer(answer);
             }
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_12_R1)) {
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_12_R1) && !container.isEmpty()) {
                 container.setInteger("DataVersion", DataFixerUtil.getCurrentVersion());
             }
             return container;

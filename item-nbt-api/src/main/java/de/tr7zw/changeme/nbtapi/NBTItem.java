@@ -191,7 +191,7 @@ public class NBTItem extends NBTCompound implements ReadWriteItemNBT {
      */
     @Deprecated
     public void applyNBT(ItemStack item) {
-        if (item == null || item.getType() == Material.AIR) {
+        if (item == null || item.getType() == Material.AIR || item.getAmount() <= 0) {
             throw new NullPointerException("ItemStack can't be null/Air! This is not a NBTAPI bug!");
         }
         NBTItem nbti = new NBTItem(new ItemStack(item.getType()));
@@ -218,7 +218,7 @@ public class NBTItem extends NBTCompound implements ReadWriteItemNBT {
      */
     @Deprecated
     public void mergeCustomNBT(ItemStack item) {
-        if (item == null || item.getType() == Material.AIR) {
+        if (item == null || item.getType() == Material.AIR || item.getAmount() <= 0) {
             throw new NullPointerException("ItemStack can't be null/Air!");
         }
         if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_20_R4)) {
@@ -376,7 +376,7 @@ public class NBTItem extends NBTCompound implements ReadWriteItemNBT {
         NBTCompoundList list = container.getCompoundList("items");
         for (int i = 0; i < items.length; i++) {
             ItemStack item = items[i];
-            if (item == null || item.getType() == Material.AIR) {
+            if (item == null || item.getType() == Material.AIR || item.getAmount() <= 0) {
                 continue;
             }
             NBTListCompound entry = list.addCompound();
