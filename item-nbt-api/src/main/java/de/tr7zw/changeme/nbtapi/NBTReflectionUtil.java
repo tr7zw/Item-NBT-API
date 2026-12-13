@@ -280,7 +280,7 @@ public class NBTReflectionUtil {
                         ObjectCreator.NMS_NBTTAGCOMPOUND.getInstance());
                 container = new NBTContainer(answer);
             }
-            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_12_R1)) {
+            if (MinecraftVersion.isAtLeastVersion(MinecraftVersion.MC1_12_R1) && !container.isEmpty()) {
                 container.setInteger("DataVersion", DataFixerUtil.getCurrentVersion());
             }
             return container;
