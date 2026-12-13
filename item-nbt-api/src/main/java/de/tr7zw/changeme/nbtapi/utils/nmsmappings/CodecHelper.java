@@ -21,7 +21,7 @@ public class CodecHelper {
     }
 
     public static Object convertItemStackToNbt(Object itemStack) {
-        Object result = null;
+        DataResult<?> result = null;
         try {
             result = NBTReflectionUtil.itemstack_codec.encodeStart(NBTReflectionUtil.nbtRegistryOps, itemStack);
             Objects.requireNonNull(result);
