@@ -81,6 +81,7 @@ public enum MinecraftVersion {
             this.put("26.2", MC26_2);
             this.put("26.3", MC26_3);
             this.put("26.4", MC26_4);
+            this.put("26.4.1", MC26_4);
         }
     };
 
