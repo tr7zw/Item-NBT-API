@@ -1,6 +1,7 @@
 package de.tr7zw.nbtapi.plugin.tests.compounds;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.UUID;
 
 import de.tr7zw.changeme.nbtapi.NBT;
@@ -27,6 +28,18 @@ public class ListTest implements Test {
         list.remove(1);
         if (!list.get(1).equals("test42") || list.size() != 3) {
             throw new NbtApiException("The String-list did not match what it should have looked like.");
+        }
+
+        ReadWriteNBTList<String> values = comp.getStringList("bulk");
+        values.addAll(Arrays.asList("a", "b", "a", "c"));
+        if (!values.retainAll(Arrays.asList("a", "c")) || !values.toListCopy().equals(Arrays.asList("a", "a", "c"))) {
+            throw new NbtApiException("retainAll should keep every matching value in order.");
+        }
+        if (!values.removeAll(Collections.singleton("a")) || !values.toListCopy().equals(Collections.singletonList("c"))) {
+            throw new NbtApiException("removeAll should remove duplicate values.");
+        }
+        if (values.removeAll(Collections.singleton("a")) || !values.retainAll(Collections.emptyList()) || !values.isEmpty()) {
+            throw new NbtApiException("Unexpected bulk removal result for an absent value or empty collection.");
         }
 
         // Compound
