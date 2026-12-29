@@ -316,28 +316,7 @@ public abstract class NBTList<T> implements List<T>, ReadWriteNBTList<T> {
 
     @Override
     public Iterator<T> iterator() {
-        return new Iterator<T>() {
-
-            private int index = -1;
-
-            @Override
-            public boolean hasNext() {
-                return size() > index + 1;
-            }
-
-            @Override
-            public T next() {
-                if (!hasNext())
-                    throw new NoSuchElementException();
-                return get(++index);
-            }
-
-            @Override
-            public void remove() {
-                NBTList.this.remove(index);
-                index--;
-            }
-        };
+        return listIterator();
     }
 
     @Override
@@ -347,59 +326,73 @@ public abstract class NBTList<T> implements List<T>, ReadWriteNBTList<T> {
 
     @Override
     public ListIterator<T> listIterator(int startIndex) {
+        if (startIndex < 0 || startIndex > size())
+            throw new IndexOutOfBoundsException("Index: " + startIndex);
         final NBTList<T> list = this;
         return new ListIterator<T>() {
 
-            int index = startIndex - 1;
+            private int cursor = startIndex;
+            private int lastReturned = -1;
 
             @Override
             public void add(T e) {
-                list.add(index, e);
+                list.add(cursor, e);
+                cursor++;
+                lastReturned = -1;
             }
 
             @Override
             public boolean hasNext() {
-                return size() > index + 1;
+                return cursor < size();
             }
 
             @Override
             public boolean hasPrevious() {
-                return index >= 0 && index <= size();
+                return cursor > 0;
             }
 
             @Override
             public T next() {
                 if (!hasNext())
                     throw new NoSuchElementException();
-                return get(++index);
+                T value = get(cursor);
+                lastReturned = cursor++;
+                return value;
             }
 
             @Override
             public int nextIndex() {
-                return index + 1;
+                return cursor;
             }
 
             @Override
             public T previous() {
                 if (!hasPrevious())
-                    throw new NoSuchElementException("Id: " + (index - 1));
-                return get(index--);
+                    throw new NoSuchElementException();
+                T value = get(cursor - 1);
+                lastReturned = --cursor;
+                return value;
             }
 
             @Override
             public int previousIndex() {
-                return index - 1;
+                return cursor - 1;
             }
 
             @Override
             public void remove() {
-                list.remove(index);
-                index--;
+                if (lastReturned < 0)
+                    throw new IllegalStateException();
+                list.remove(lastReturned);
+                cursor = lastReturned;
+                lastReturned = -1;
             }
 
             @Override
             public void set(T e) {
-                list.set(index, e);
+                if (lastReturned < 0)
+                    throw new IllegalStateException();
+                list.set(lastReturned, e);
             }
         };
     }
