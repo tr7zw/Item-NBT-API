@@ -7,6 +7,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
+import java.util.Objects;
 import java.util.function.Predicate;
 
 import de.tr7zw.changeme.nbtapi.iface.ReadWriteNBTList;
@@ -269,11 +270,7 @@ public abstract class NBTList<T> implements List<T>, ReadWriteNBTList<T> {
         validateClosed();
         try {
             parent.getWriteLock().lock();
-            int size = size();
-            for (Object obj : c) {
-                remove(obj);
-            }
-            return size != size();
+            return removeIf(c::contains);
         } finally {
             parent.getWriteLock().unlock();
         }
@@ -284,15 +281,8 @@ public abstract class NBTList<T> implements List<T>, ReadWriteNBTList<T> {
         validateClosed();
         try {
             parent.getWriteLock().lock();
-            int size = size();
-            for (Object obj : c) {
-                for (int i = 0; i < size(); i++) {
-                    if (!obj.equals(get(i))) {
-                        remove(i--);
-                    }
-                }
-            }
-            return size != size();
+            Objects.requireNonNull(c);
+            return removeIf(element -> !c.contains(element));
         } finally {
             parent.getWriteLock().unlock();
         }
