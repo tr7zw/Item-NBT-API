@@ -6,6 +6,7 @@ import de.tr7zw.changeme.nbtapi.NbtApiException;
 import de.tr7zw.nbtapi.plugin.tests.Test;
 
 import java.util.Iterator;
+import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
 public class IteratorTest implements Test {
@@ -19,6 +20,26 @@ public class IteratorTest implements Test {
 
         testList = initIntegerList();
         testIterator(testList.listIterator());
+
+        testList = initIntegerList();
+        ListIterator<Integer> iterator = testList.listIterator(2);
+        assertTrue(iterator.previousIndex() == 1);
+        assertTrue(iterator.previous() == 2);
+        iterator.set(20);
+        assertTrue(testList.get(0) == 1 && testList.get(1) == 20);
+        iterator.remove();
+        assertTrue(iterator.nextIndex() == 1 && iterator.next() == 3);
+
+        iterator = testList.listIterator(testList.size());
+        iterator.add(5);
+        assertTrue(!iterator.hasNext() && iterator.previous() == 5);
+        iterator.remove();
+        try {
+            iterator.remove();
+            throw new NbtApiException("iterator allowed a second removal");
+        } catch (IllegalStateException expected) {
+            assertTrue(iterator.previous() == 4);
+        }
     }
 
     private NBTList<Integer> initIntegerList() {
